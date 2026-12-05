@@ -1,0 +1,979 @@
+{
+  "info": {
+    "name": "E-Commerce Order Admin API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "1 Categories",
+      "item": [
+        {
+          "name": "Create category (POST)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', function(){ pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set('catId', pm.response.json().categoryId);"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('catName','Cat-'+Date.now());"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/categories",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"categoryName\":\"{{catName}}\",\"description\":\"Created from Postman\",\"active\":true}"
+            }
+          }
+        },
+        {
+          "name": "Get all categories (GET)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function(){ pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/categories"
+          }
+        },
+        {
+          "name": "Get category by ID (GET)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function(){ pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/categories/{{catId}}"
+          }
+        },
+        {
+          "name": "Update category (PUT)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function(){ pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/categories/{{catId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"categoryName\":\"{{catName}}\",\"description\":\"Updated from Postman\",\"active\":true}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 Products",
+      "item": [
+        {
+          "name": "Create product 1 (POST)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', function(){ pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set('prod1Id', pm.response.json().productId);"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('sku1','PM1-'+Date.now());"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"sku\":\"{{sku1}}\",\"productName\":\"Postman Mouse\",\"category\":{\"categoryId\":{{catId}}},\"unitPrice\":799,\"stockQuantity\":50,\"description\":\"first product\",\"active\":true}"
+            }
+          }
+        },
+        {
+          "name": "Create product 2 (POST)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', function(){ pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set('prod2Id', pm.response.json().productId);"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('sku2','PM2-'+Date.now());"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"sku\":\"{{sku2}}\",\"productName\":\"Postman Notebook\",\"category\":{\"categoryId\":{{catId}}},\"unitPrice\":120,\"stockQuantity\":100,\"description\":\"second product\",\"active\":true}"
+            }
+          }
+        },
+        {
+          "name": "Get all products (GET)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function(){ pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/products"
+          }
+        },
+        {
+          "name": "Get product by ID (GET)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function(){ pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/products/{{prod1Id}}"
+          }
+        },
+        {
+          "name": "Update product (PUT)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function(){ pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{prod1Id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"sku\":\"{{sku1}}\",\"productName\":\"Postman Mouse\",\"category\":{\"categoryId\":{{catId}}},\"unitPrice\":799,\"stockQuantity\":50,\"description\":\"updated description\",\"active\":true}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 Customers",
+      "item": [
+        {
+          "name": "Create customer (POST)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', function(){ pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set('custId', pm.response.json().customerId);"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('custCode','CUST-'+Date.now());"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/customers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"customerCode\":\"{{custCode}}\",\"fullName\":\"Postman Tester\",\"email\":\"tester@example.com\",\"phone\":\"9876543210\",\"billingAddress\":\"12 MG Road, Bengaluru\",\"shippingAddress\":\"12 MG Road, Bengaluru\"}"
+            }
+          }
+        },
+        {
+          "name": "Get all customers (GET)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function(){ pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/customers"
+          }
+        },
+        {
+          "name": "Get customer by ID (GET)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function(){ pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/customers/{{custId}}"
+          }
+        },
+        {
+          "name": "Update customer (PUT)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function(){ pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/customers/{{custId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"customerCode\":\"{{custCode}}\",\"fullName\":\"Postman Tester\",\"email\":\"tester@example.com\",\"phone\":\"9123456789\",\"billingAddress\":\"12 MG Road, Bengaluru\",\"shippingAddress\":\"12 MG Road, Bengaluru\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 Orders and order items",
+      "item": [
+        {
+          "name": "Create order with 2 products (POST)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', function(){ pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set('orderId', pm.response.json().orderId);",
+                  "pm.collectionVariables.set('item1Id', pm.response.json().items[0].orderItemId);",
+                  "pm.collectionVariables.set('item2Id', pm.response.json().items[1].orderItemId);",
+                  "pm.test('Grand total is 2593.64', function(){ pm.expect(Number(pm.response.json().grandTotal)).to.eql(2593.64); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"customerId\":{{custId}},\"items\":[{\"productId\":{{prod1Id}},\"quantity\":2},{\"productId\":{{prod2Id}},\"quantity\":5}]}"
+            }
+          }
+        },
+        {
+          "name": "Get all orders (GET)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function(){ pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/orders"
+          }
+        },
+        {
+          "name": "Get order by ID (GET)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function(){ pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}"
+          }
+        },
+        {
+          "name": "Get all order items (GET)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function(){ pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/order-items"
+          }
+        },
+        {
+          "name": "Get order item by ID (GET)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function(){ pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/order-items/{{item1Id}}"
+          }
+        },
+        {
+          "name": "Change item quantity 2 to 5 (PUT)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function(){ pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/order-items/{{item1Id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"orderId\":{{orderId}},\"productId\":{{prod1Id}},\"quantity\":5}"
+            }
+          }
+        },
+        {
+          "name": "Verify recalculated totals (GET)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function(){ pm.response.to.have.status(200); });",
+                  "pm.test('Grand total is 5422.1', function(){ pm.expect(Number(pm.response.json().grandTotal)).to.eql(5422.1); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}"
+          }
+        },
+        {
+          "name": "Add order item (POST)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', function(){ pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/order-items",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"orderId\":{{orderId}},\"productId\":{{prod2Id}},\"quantity\":1}"
+            }
+          }
+        },
+        {
+          "name": "Delete order item (DELETE)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 204', function(){ pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/order-items/{{item2Id}}"
+          }
+        },
+        {
+          "name": "Verify totals after delete (GET)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function(){ pm.response.to.have.status(200); });",
+                  "pm.test('Grand total is 4714.1', function(){ pm.expect(Number(pm.response.json().grandTotal)).to.eql(4714.1); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}"
+          }
+        },
+        {
+          "name": "Confirm order (PUT status)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function(){ pm.response.to.have.status(200); });",
+                  "pm.test('Status is CONFIRMED', function(){ pm.expect(pm.response.json().orderStatus).to.eql('CONFIRMED'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}/status?status=CONFIRMED"
+          }
+        },
+        {
+          "name": "Check stock reduced (GET product)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function(){ pm.response.to.have.status(200); });",
+                  "pm.test('Stock is 45', function(){ pm.expect(pm.response.json().stockQuantity).to.eql(45); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/products/{{prod1Id}}"
+          }
+        },
+        {
+          "name": "Edit confirmed order is rejected (PUT)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 409', function(){ pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/order-items/{{item1Id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"orderId\":{{orderId}},\"productId\":{{prod1Id}},\"quantity\":1}"
+            }
+          }
+        },
+        {
+          "name": "Cancel order (PUT status)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function(){ pm.response.to.have.status(200); });",
+                  "pm.test('Status is CANCELLED', function(){ pm.expect(pm.response.json().orderStatus).to.eql('CANCELLED'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}/status?status=CANCELLED"
+          }
+        },
+        {
+          "name": "Check stock restored (GET product)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', function(){ pm.response.to.have.status(200); });",
+                  "pm.test('Stock is 50', function(){ pm.expect(pm.response.json().stockQuantity).to.eql(50); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/products/{{prod1Id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5 Invalid input and business rules",
+      "item": [
+        {
+          "name": "Blank category name is rejected (POST)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', function(){ pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/categories",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"categoryName\":\"\",\"active\":true}"
+            }
+          }
+        },
+        {
+          "name": "Zero quantity is rejected (POST)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', function(){ pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/order-items",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"orderId\":{{orderId}},\"productId\":{{prod1Id}},\"quantity\":0}"
+            }
+          }
+        },
+        {
+          "name": "Quantity above stock is rejected (POST)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', function(){ pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"customerId\":{{custId}},\"items\":[{\"productId\":{{prod1Id}},\"quantity\":99999}]}"
+            }
+          }
+        },
+        {
+          "name": "Future order date is rejected (POST)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', function(){ pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"customerId\":{{custId}},\"orderDate\":\"2999-01-01\",\"items\":[{\"productId\":{{prod1Id}},\"quantity\":1}]}"
+            }
+          }
+        },
+        {
+          "name": "Duplicate SKU is rejected (POST)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 409', function(){ pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"sku\":\"{{sku1}}\",\"productName\":\"Duplicate\",\"category\":{\"categoryId\":{{catId}}},\"unitPrice\":10,\"stockQuantity\":5,\"description\":\"dup\",\"active\":true}"
+            }
+          }
+        },
+        {
+          "name": "Delete product used by an order is blocked (DELETE)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 409', function(){ pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/products/{{prod1Id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6 Delete and clean up",
+      "item": [
+        {
+          "name": "Delete cancelled order (DELETE)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 204', function(){ pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}"
+          }
+        },
+        {
+          "name": "Delete product 1 (DELETE)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 204', function(){ pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/products/{{prod1Id}}"
+          }
+        },
+        {
+          "name": "Delete product 2 (DELETE)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 204', function(){ pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/products/{{prod2Id}}"
+          }
+        },
+        {
+          "name": "Delete customer (DELETE)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 204', function(){ pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/customers/{{custId}}"
+          }
+        },
+        {
+          "name": "Delete category (DELETE)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 204', function(){ pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/categories/{{catId}}"
+          }
+        }
+      ]
+    }
+  ]
+}
